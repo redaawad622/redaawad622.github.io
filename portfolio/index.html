@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reda Awad — Vue &amp; Nuxt Front-End Developer</title>
+<meta name="description" content="Reda Awad — front-end developer in Cairo with 6+ years building Vue and Nuxt apps: 3D fabrication tools, B2B stores, dashboards and mobile apps. Top Rated Plus on Upwork." />
+<meta property="og:title" content="Reda Awad — Vue &amp; Nuxt Front-End Developer" />
+<meta property="og:description" content="Vue & Nuxt interfaces, built to ship. 6+ years · Top Rated Plus on Upwork · Cairo, remote worldwide." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#171717" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23171717'/><text x='50' y='64' font-size='40' text-anchor='middle' fill='white' font-family='Arial' font-weight='600'>RA</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#171717;--body:#4d4d4d;--mute:#888;--line:#ebebeb;--soft:#fafafa;--soft2:#f5f5f5;--blue:#0070f3;--cyan:#50e3c2;
+--sh1:0 0 0 1px #00000014;--sh2:0 0 0 1px #00000014,0 2px 2px #0000000a;--sh4:0 0 0 1px #00000014,0 2px 2px #0000000a,0 8px 16px -4px #0000000a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:Geist,Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'Geist Mono',monospace;font-size:12px;color:var(--body);letter-spacing:.02em}
+.dark .eyebrow{color:#a1a1a1}
+h1,h2,h3{font-weight:600;margin:0}
+h2{font-size:40px;line-height:48px;letter-spacing:-1.6px;margin:8px 0 12px}
+.lead{font-size:18px;line-height:28px;color:var(--body);margin:0;max-width:680px}
+.dark .lead{color:#a1a1a1}
+section{padding:96px 0}
+.btn{height:48px;padding:0 24px;border-radius:100px;font-size:16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .15s,transform .15s}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.98)}
+.btn-sm{height:36px;padding:0 14px;font-size:13px}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-light{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost{border:1px solid #444;color:#fff}
+.btn-white{background:#fff;color:var(--ink)}
+.chip{font-size:12px;background:var(--soft2);border-radius:999px;padding:4px 10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.card{background:#fff;border-radius:12px;box-shadow:var(--sh2)}
+.dark{background:var(--ink);color:#fff}
+.glow{position:absolute;inset:0;pointer-events:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(1.8) blur(12px);-webkit-backdrop-filter:saturate(1.8) blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;letter-spacing:-.32px}
+.ra{width:28px;height:28px;border-radius:999px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.links{display:flex;gap:2px;font-size:14px}
+.links a{padding:8px 12px;color:var(--body);border-radius:999px}
+.links a:hover{color:var(--ink);background:var(--soft2)}
+.nav-cta{display:flex;gap:8px}
+.pills{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line);padding:0}
+.mesh{position:absolute;left:0;right:0;top:-120px;height:560px;filter:blur(30px);pointer-events:none;
+background:radial-gradient(40% 50% at 20% 40%,rgba(0,124,240,.28),transparent 70%),radial-gradient(35% 45% at 45% 30%,rgba(0,223,216,.25),transparent 70%),radial-gradient(35% 45% at 65% 45%,rgba(255,0,128,.18),transparent 70%),radial-gradient(35% 45% at 85% 35%,rgba(249,203,40,.25),transparent 70%)}
+.hero-in{position:relative;padding:120px 24px 72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.avatar{display:none}
+.badge{font-family:'Geist Mono',monospace;font-size:12px;color:var(--body);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--blue);box-shadow:0 0 0 3px rgba(0,112,243,.18)}
+.hero h1{font-size:64px;line-height:64px;letter-spacing:-3.2px;max-width:880px}
+.hero p{font-size:18px;line-height:28px;color:var(--body);margin:0;max-width:640px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.term{display:none}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin:0 24px 64px}
+.stat{padding:24px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font-size:32px;font-weight:600;letter-spacing:-1.28px}
+.stat span{font-size:14px;color:var(--body)}
+.stat a:hover{color:var(--blue)}
+
+/* work */
+.feat{display:flex;flex-wrap:wrap;overflow:hidden;margin-bottom:24px;box-shadow:var(--sh4)}
+.feat.rev{flex-wrap:wrap-reverse}
+.feat-txt{flex:1 1 520px;padding:40px;display:flex;flex-direction:column;gap:14px}
+.feat-txt h3{font-size:32px;line-height:40px;letter-spacing:-1.28px}
+.feat-txt p{margin:0;font-size:16px;line-height:24px;color:var(--body)}
+.feat ul,.proj ul{margin:0;padding-left:18px;font-size:15px;line-height:24px}
+.feat li+li,.proj li+li{margin-top:4px}
+.art{flex:1 1 360px;min-height:320px;background:var(--ink);position:relative;display:flex;align-items:center;justify-content:center}
+.art svg{position:relative}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj{overflow:hidden;display:flex;flex-direction:column}
+.proj .bar{height:8px}
+.proj .in{padding:28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:22px;line-height:28px;letter-spacing:-.8px}
+.proj p{margin:0;font-size:15px;line-height:22px;color:var(--body)}
+.proj ul{font-size:14px;line-height:22px}
+.proj .foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+
+/* stack */
+.stack-in{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.stack-in>div{flex:1 1 420px}
+.code{background:#0a0a0a;border:1px solid #333;border-radius:8px;overflow:hidden}
+.code-top{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid #333;align-items:center}
+.code-top i{width:10px;height:10px;border-radius:999px;background:#333}
+.code pre{margin:0;padding:24px;font-family:'Geist Mono',monospace;font-size:13px;line-height:22px;color:#ededed;white-space:pre-wrap}
+.k{color:var(--cyan)}
+
+/* ai */
+.ai{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ai-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.flow{font-family:'Geist Mono',monospace;font-size:13px;background:var(--ink);color:#ededed;border-radius:8px;padding:14px 18px}
+.flow span{color:var(--mute)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tool{background:var(--soft);border-radius:12px;box-shadow:var(--sh1);padding:24px;display:flex;flex-direction:column;gap:10px}
+.tool h3{font-size:20px;letter-spacing:-.6px}
+.tool p{margin:0;font-size:14px;line-height:20px;color:var(--body)}
+.ico{width:36px;height:36px;border-radius:999px;font-family:'Geist Mono',monospace;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+
+/* experience */
+.jobs{overflow:hidden;box-shadow:var(--sh1)}
+.job{display:flex;flex-wrap:wrap;gap:8px 24px;padding:24px 32px;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job .when{flex:0 0 180px;font-family:'Geist Mono',monospace;font-size:13px;color:var(--body);padding-top:3px}
+.job .what{flex:1 1 400px}
+.job .what b{font-size:18px;font-weight:600;letter-spacing:-.36px}
+.job .what div{font-size:14px;line-height:20px;color:var(--body);margin-top:4px}
+.job .where{font-size:14px;color:var(--mute)}
+
+/* education */
+.edu{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.edu-c{background:var(--soft);border-radius:12px;box-shadow:var(--sh1);padding:24px;display:flex;flex-direction:column;gap:8px}
+.edu-c b{font-size:20px;font-weight:600;letter-spacing:-.6px}
+.edu-c span:last-child{font-size:14px;color:var(--body)}
+.upw{background:var(--ink);color:#fff;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.upw b{font-size:24px;font-weight:600;letter-spacing:-.96px;position:relative}
+.upw p{margin:0;font-size:14px;line-height:20px;color:#c7c7c7;position:relative}
+.upw .btn{align-self:flex-start;margin-top:auto;position:relative}
+
+/* contact */
+.contact{position:relative;overflow:hidden;border-radius:16px;padding:80px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.contact h2{font-size:48px;line-height:52px;letter-spacing:-2.4px;max-width:720px;position:relative;margin:0}
+.contact p,.contact .ctas{position:relative}
+.contact .mail{font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#555;position:relative}
+footer{border-top:1px solid var(--line);background:#fff}
+.foot-in{padding:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--body)}
+.dock{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* tablet */
+@media (max-width:960px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .links{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+/* phone */
+@media (max-width:640px){
+  html{scroll-padding-top:110px}
+  .wrap{padding:0 20px}
+  section{padding:48px 0}
+  h2{font-size:30px;line-height:34px;letter-spacing:-1.3px;margin:6px 0 8px}
+  .lead{font-size:15px;line-height:23px}
+  .nav{height:56px}.nav-cta .btn-dark{display:none}
+  .pills{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pills a{flex:none;height:32px;padding:0 14px;border-radius:64px;background:#fff;border:1px solid var(--line);font-size:13px;display:inline-flex;align-items:center}
+  .pills a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hero-in{padding:36px 20px 28px;align-items:stretch;text-align:left;gap:18px}
+  .avatar{display:flex;align-items:center;gap:12px}
+  .ring{width:56px;height:56px;border-radius:999px;padding:2px;background:conic-gradient(from 180deg,#007cf0,#00dfd8,#7928ca,#ff0080,#ff4d4d,#f9cb28,#007cf0)}
+  .ring div{width:100%;height:100%;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+  .badge{display:none}
+  .hero h1{font-size:44px;line-height:44px;letter-spacing:-2.4px}
+  .hero p{font-size:16px;line-height:24px}
+  .ctas{flex-direction:column;align-items:stretch;margin-top:0}
+  .term{display:flex;justify-content:space-between;font-family:'Geist Mono',monospace;font-size:13px;background:var(--ink);color:#ededed;border-radius:10px;padding:12px 14px}
+  .stats{display:flex;gap:8px;overflow-x:auto;border:0;background:none;border-radius:0;margin:0;padding:0 20px 28px;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{flex:none;padding:12px 14px;background:#fff;border:1px solid var(--line)!important;border-radius:12px}
+  .stat b{font-size:20px;letter-spacing:-.7px}.stat span{font-size:12px}
+  .feat{border-radius:16px;background:var(--ink);color:#fff}
+  .feat{flex-direction:column-reverse;flex-wrap:nowrap}
+  .feat.rev{flex-direction:column;flex-wrap:nowrap}
+  .art{min-height:130px;flex:none;background:transparent}
+  .art svg{width:96px;height:96px}
+  .feat-txt{padding:0 20px 20px;flex:none;gap:10px}
+  .feat-txt h3{font-size:24px;line-height:28px;letter-spacing:-.9px}
+  .feat-txt p{color:#c7c7c7;font-size:14px;line-height:20px}
+  .feat .eyebrow{color:#a1a1a1;font-size:11px}
+  .feat ul{font-size:13px;line-height:20px;padding-left:16px;color:#ededed}
+  .feat .chip{background:#262626;color:#ededed}
+  .feat .btn-dark{background:#fff;color:var(--ink)}
+  .feat .glow-m{position:absolute;inset:0;pointer-events:none}
+  .proj .in{padding:16px;gap:8px}
+  .proj h3{font-size:18px;line-height:23px}
+  .proj p{font-size:14px;line-height:20px}
+  .proj ul{font-size:13px;line-height:20px;padding-left:16px}
+  .stack-in{gap:20px}.stack-in>div{flex:1 1 100%}
+  .code pre{font-size:11px;line-height:19px;padding:16px;white-space:pre;overflow-x:auto}
+  .grid4{gap:10px}
+  .tool{padding:14px;gap:6px}.tool h3{font-size:16px}.tool p{font-size:12px;line-height:17px}
+  .ico{width:30px;height:30px;font-size:11px}
+  .flow{font-size:12px;width:100%}
+  .ai-head{margin-bottom:16px;gap:16px}
+  .jobs{background:none;box-shadow:none;border-left:1px solid var(--line);border-radius:0;margin-left:6px;overflow:visible}
+  .job{position:relative;flex-direction:column;gap:2px;padding:0 0 24px 22px;border:0}
+  .job::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;border-radius:999px;background:var(--ink);box-shadow:0 0 0 4px var(--soft)}
+  .job:first-child::before{background:var(--blue)}
+  .job .when{flex:none;font-size:12px;padding:0}
+  .job .what{flex:none}.job .what b{font-size:17px}.job .what div{font-size:13px}
+  .job .where{font-size:13px}
+  .grid-edu{grid-template-columns:1fr!important;gap:12px!important}
+  .contact-wrap{padding:0!important}
+  .contact{border-radius:0;padding:56px 20px 120px;text-align:left;align-items:stretch;gap:16px}
+  .contact h2{font-size:34px;line-height:36px;letter-spacing:-1.6px}
+  .contact .ctas{flex-direction:row}
+  .contact .ctas .btn{flex:1;padding:0 8px;font-size:15px}
+  footer{display:none}
+  .dock{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;gap:8px;padding:6px;border-radius:100px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px #00000014,0 8px 24px -6px #00000033}
+  .dock .btn{height:48px}.dock .btn-dark{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="ra">RA</span>Reda Awad</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a><a href="#stack">Stack</a><a href="#ai">AI</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-light btn-sm" href="/cv/">View CV</a>
+      <a class="btn btn-dark btn-sm" href="mailto:redaawad622@gmail.com">Hire me</a>
+    </div>
+  </div>
+  <nav class="pills" aria-label="Sections">
+    <a href="#work" class="on">Work</a><a href="#stack">Stack</a><a href="#ai">AI</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="avatar"><div class="ring"><div>RA</div></div><div><div style="font-size:15px;font-weight:600">Reda Awad</div><div class="mono" style="font-size:12px;color:var(--body);display:flex;align-items:center;gap:6px"><span class="dot"></span>Open to work · Cairo</div></div></div>
+    <span class="badge"><span class="dot"></span>Available for freelance &amp; full-time</span>
+    <h1>Vue &amp; Nuxt interfaces, built to ship.</h1>
+    <p>I'm Reda, a front-end developer in Cairo with 6+ years turning complex products into clean, fast web apps — from 3D fabrication platforms to B2B stores, dashboards and mobile apps.</p>
+    <div class="term" aria-hidden="true"><span><span style="color:var(--mute)">$</span> npx hire <span class="k">reda-awad</span></span><span style="color:var(--mute)">↵</span></div>
+    <div class="ctas">
+      <a class="btn btn-dark" href="mailto:redaawad622@gmail.com">Start a project</a>
+      <a class="btn btn-light" href="#work">See my work</a>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0"><div class="stats">
+    <div class="stat"><b>6+ yrs</b><span>Front-end experience</span></div>
+    <div class="stat"><a href="https://www.upwork.com/freelancers/~018fb0723de8c04127" target="_blank" rel="noopener"><b>Top Rated+ ↗</b></a><span>Upwork Top Rated Plus</span></div>
+    <div class="stat"><b>Vue 2 → 3</b><span>Nuxt, Pinia, Vuetify</span></div>
+    <div class="stat"><b>UTC+2</b><span>Cairo · remote worldwide</span></div>
+  </div></div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">01 / SELECTED WORK</div>
+    <h2>Real products, built for real users.</h2>
+    <p class="lead" style="margin-bottom:40px">Every project here has a live site, public code or a listing you can open.</p>
+
+    <article class="card feat rv" style="position:relative">
+      <div class="feat-txt" style="position:relative">
+        <span class="eyebrow">FEATURED · FORGE-REVIT-BIM · 2022 — NOW</span>
+        <h3>Fabrication Connected</h3>
+        <p>The company's largest and most advanced system for the fabrication industry: a full tool suite wrapped around a 3D model viewer, used daily by engineering and production teams.</p>
+        <ul>
+          <li>Tools inside the Autodesk Viewer so engineers manage and interact with fabrication models directly in 3D.</li>
+          <li>End-to-end shop workflows: assembly visualization, part tracking and production planning.</li>
+          <li>Reusable Vuetify components and Pinia stores shared across the app; code reviews and performance fixes for the team.</li>
+        </ul>
+        <div class="chips"><span class="chip">Vue.js</span><span class="chip">Vuetify</span><span class="chip">Pinia</span><span class="chip">Autodesk Viewer</span><span class="chip">BIM</span></div>
+        <div><a class="btn btn-dark btn-sm" href="https://fabricationconnected.alliedbim.com/" target="_blank" rel="noopener">Visit live site ↗</a></div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="glow" style="background:radial-gradient(50% 60% at 30% 40%,rgba(0,124,240,.4),transparent 70%),radial-gradient(40% 50% at 75% 65%,rgba(0,223,216,.3),transparent 70%)"></div>
+        <svg width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="1.4"><path d="M100 20 170 60v80l-70 40-70-40V60z"/><path d="M30 60l70 40 70-40M100 100v80"/><path d="M65 40l70 40v40M135 40 65 80v40" stroke-opacity=".4"/></svg>
+      </div>
+    </article>
+
+    <article class="card feat rev rv" style="position:relative">
+      <div class="art" aria-hidden="true">
+        <div class="glow" style="background:radial-gradient(50% 55% at 30% 35%,rgba(249,203,40,.45),transparent 70%),radial-gradient(45% 50% at 75% 70%,rgba(255,77,77,.35),transparent 70%)"></div>
+        <svg width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="0.6"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>
+      </div>
+      <div class="feat-txt" style="position:relative">
+        <span class="eyebrow">FEATURED · OWN PRODUCT · WEB + IOS + ANDROID</span>
+        <h3>Aman Lighting</h3>
+        <p>Online store and ordering system for Aman, a manufacturer and importer of LED lighting that sells to shops and contractors. One Nuxt codebase ships the website, a PWA and native mobile apps.</p>
+        <ul>
+          <li>Arabic right-to-left catalog with filters, search, product variants, ordering by packs and a client account area.</li>
+          <li>Supabase backend: manager, warehouse and client roles, stock deducted when an order is confirmed, tested SQL migrations.</li>
+          <li>iOS and Android apps with Capacitor: barcode and QR product search, push notifications.</li>
+          <li>A read-only MCP server so Claude can answer live stock questions straight from the ERP.</li>
+        </ul>
+        <div class="chips"><span class="chip">Nuxt 3</span><span class="chip">Vuetify 3</span><span class="chip">Pinia</span><span class="chip">Supabase</span><span class="chip">Capacitor</span><span class="chip">MCP</span></div>
+        <div><a class="btn btn-dark btn-sm" href="https://www.aman-light.com" target="_blank" rel="noopener">Visit aman-light.com ↗</a></div>
+      </div>
+    </article>
+
+    <div class="grid2">
+      <article class="card proj rv">
+        <div class="bar" style="background:linear-gradient(90deg,#7928ca,#ff0080)"></div>
+        <div class="in">
+          <span class="eyebrow">MANAGEMENT SYSTEM · CLIENT PROJECT</span>
+          <h3>Concordia</h3>
+          <p>Operations system for a company that installs audio equipment for clients such as Google and Facebook.</p>
+          <ul><li>Projects managed per client company.</li><li>Equipment inventory and client records in one place.</li><li>Data-heavy admin screens built from reusable Vuetify components.</li></ul>
+          <div class="chips"><span class="chip">Vue.js</span><span class="chip">Vuetify</span><span class="chip">JavaScript</span></div>
+          <div class="foot"><a class="btn btn-light btn-sm" href="https://concordia-app.azurewebsites.net/" target="_blank" rel="noopener">Live app ↗</a></div>
+        </div>
+      </article>
+      <article class="card proj rv">
+        <div class="bar" style="background:linear-gradient(90deg,#ff4d4d,#f9cb28)"></div>
+        <div class="in">
+          <span class="eyebrow">E-COMMERCE PLATFORM</span>
+          <h3>At Your Way — multi-vendor marketplace</h3>
+          <p>A multi-vendor e-commerce platform: customer storefront, merchant dashboard, admin dashboard and mobile apps.</p>
+          <ul><li>Storefront in Nuxt with authentication and PWA support.</li><li>Merchant and admin dashboards in Vue 2 + Vuex.</li><li>Shared Vuetify design across web and mobile.</li></ul>
+          <div class="chips"><span class="chip">Nuxt</span><span class="chip">Vue 2</span><span class="chip">Vuex</span><span class="chip">Vuetify</span><span class="chip">PWA</span></div>
+          <div class="foot"><a class="btn btn-light btn-sm" href="https://github.com/redaawad622/atYourWay" target="_blank" rel="noopener">Storefront code ↗</a><a class="btn btn-light btn-sm" href="https://github.com/redaawad622/atYourWayAdmin" target="_blank" rel="noopener">Dashboard code ↗</a></div>
+        </div>
+      </article>
+      <article class="card proj rv">
+        <div class="bar" style="background:linear-gradient(90deg,#007cf0,#00dfd8)"></div>
+        <div class="in">
+          <span class="eyebrow">WEB + DESKTOP APP</span>
+          <h3>Doctor Assistant</h3>
+          <p>Clinic management software for doctors, offered on Upwork as a ready product for ophthalmology clinics.</p>
+          <ul><li>One Vue codebase runs in the browser and as a desktop app.</li><li>Packaged for desktop with Electron Builder.</li><li>Vuex for state, Vuetify for the UI.</li></ul>
+          <div class="chips"><span class="chip">Vue.js</span><span class="chip">Vuex</span><span class="chip">Vuetify</span><span class="chip">Electron</span></div>
+          <div class="foot"><a class="btn btn-light btn-sm" href="https://www.upwork.com/services/product/an-amazing-desktop-app-for-management-your-ophthalmology-clinic-1514377467163721728?ref=project_share" target="_blank" rel="noopener">Upwork listing ↗</a></div>
+        </div>
+      </article>
+      <article class="card proj rv">
+        <div class="bar" style="background:linear-gradient(90deg,#171717,#888)"></div>
+        <div class="in">
+          <span class="eyebrow">FULL-STACK WEB APP</span>
+          <h3>AFTCs — training centers system</h3>
+          <p>Web application for armed forces training centers, connecting and managing branches, bodies and leaders.</p>
+          <ul><li>Examination system for military students.</li><li>Real-time updates over Socket.io.</li><li>Nuxt server API with Prisma over a relational database.</li></ul>
+          <div class="chips"><span class="chip">Nuxt</span><span class="chip">Vuetify</span><span class="chip">Vuex</span><span class="chip">Prisma</span><span class="chip">Socket.io</span></div>
+          <div class="foot"><a class="btn btn-light btn-sm" href="https://github.com/redaawad622/AFTCs" target="_blank" rel="noopener">Source code ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="dark">
+  <div class="wrap stack-in">
+    <div>
+      <div class="eyebrow">02 / STACK</div>
+      <h2>Front-end first. Full-stack fluent.</h2>
+      <p class="lead">Component-driven Vue architecture, reusable UI libraries and performance work — backed by hands-on PHP, Laravel, Node and SQL, so I speak the backend team's language.</p>
+    </div>
+    <div class="code rv">
+      <div class="code-top"><i></i><i></i><i></i><span class="mono" style="font-size:12px;color:var(--mute);margin-left:8px">reda/package.json</span></div>
+<pre>{
+  <span class="k">"frontend"</span>: ["vue@2 &amp; 3", "nuxt", "pinia", "vuex",
+               "vuetify@3", "primevue", "echarts"],
+  <span class="k">"3d"</span>:       ["autodesk-viewer", "bim"],
+  <span class="k">"core"</span>:     ["javascript", "html5", "css3", "sass"],
+  <span class="k">"mobile"</span>:   ["capacitor", "cordova", "pwa"],
+  <span class="k">"ai"</span>:       ["claude-code", "codex", "cursor", "mcp"],
+  <span class="k">"backend"</span>:  ["node", "prisma", "laravel", "php", "sql"],
+  <span class="k">"ship"</span>:     ["git", "docker", "supabase", "vercel"]
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="ai" class="ai">
+  <div class="wrap">
+    <div class="ai-head">
+      <div style="flex:1 1 520px">
+        <div class="eyebrow">03 / AI WORKFLOW</div>
+        <h2>AI-native development.</h2>
+        <p class="lead">I don't just use AI tools — I understand how they work and build with them daily. Claude plans the work through CLAUDE.md and task files, coding agents execute, and I review every line before it ships.</p>
+      </div>
+      <div class="flow"><span>plan</span> → claude &nbsp; <span>build</span> → agents &nbsp; <span>ship</span> → review</div>
+    </div>
+    <div class="grid4">
+      <div class="tool rv"><span class="ico" style="background:linear-gradient(135deg,#ff4d4d,#f9cb28)">Cl</span><h3>Claude</h3><p>Claude Code for agentic builds and planning, plus custom MCP servers that connect Claude to real business data.</p></div>
+      <div class="tool rv"><span class="ico" style="background:linear-gradient(135deg,#007cf0,#00dfd8)">Cx</span><h3>Codex</h3><p>Codex CLI agents for refactors, tests and well-scoped, PR-sized tasks running in parallel.</p></div>
+      <div class="tool rv"><span class="ico" style="background:linear-gradient(135deg,#7928ca,#ff0080);color:#fff">Cu</span><h3>Cursor</h3><p>AI-first editor for everyday Vue and Nuxt work and codebase-wide edits.</p></div>
+      <div class="tool rv"><span class="ico" style="background:var(--ink);color:#fff">+</span><h3>And more</h3><p>Gemini CLI, Antigravity, Kimi Code, ChatGPT and local models on MLX — the right model for each job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">04 / EXPERIENCE</div>
+    <h2 style="margin-bottom:40px">Where I've worked.</h2>
+    <div class="card jobs">
+      <div class="job"><span class="when">Sep 2022 — Present</span><div class="what"><b>Front-end Developer · Forge-Revit-BIM</b><div>Vue apps and reusable UI components for BIM / fabrication software; code quality and performance across the team.</div></div><span class="where">Dubai, UAE</span></div>
+      <div class="job"><span class="when">May 2021 — 2025</span><div class="what"><b>Front-end Developer · Upwork</b><div>Vue and Nuxt builds for clients worldwide — Top Rated Plus.</div></div><span class="where">Remote</span></div>
+      <div class="job"><span class="when">Oct 2020 — Jul 2022</span><div class="what"><b>Software Engineer · Army Programming Center</b><div>Web systems with Vue, Nuxt, Node and Prisma; React Native components; Docker deployments.</div></div><span class="where">Cairo, EG</span></div>
+      <div class="job"><span class="when">Feb 2019 — Dec 2020</span><div class="what"><b>Full Stack Developer · Wjl</b><div>Web apps and plugins with Vue, Vue-Cordova and Laravel.</div></div><span class="where">Cairo, EG</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="edu">
+  <div class="wrap">
+    <div class="eyebrow">05 / EDUCATION &amp; CREDENTIALS</div>
+    <h2 style="margin-bottom:40px">Engineer by degree. Business-minded by choice.</h2>
+    <div class="grid4 grid-edu">
+      <div class="upw rv">
+        <div class="glow" style="background:radial-gradient(70% 60% at 100% 0%,rgba(0,124,240,.45),transparent 70%)"></div>
+        <span class="eyebrow" style="position:relative;color:#a1a1a1">UPWORK</span>
+        <b>Top Rated Plus</b>
+        <p>Upwork's highest badge for consistent client results on Vue and Nuxt work since 2021.</p>
+        <a class="btn btn-white btn-sm" href="https://www.upwork.com/freelancers/~018fb0723de8c04127" target="_blank" rel="noopener">View Upwork profile ↗</a>
+      </div>
+      <div class="edu-c rv"><span class="eyebrow">2025 — PRESENT</span><b>Master of Business Administration</b><span>ESLSCA University, Egypt</span></div>
+      <div class="edu-c rv"><span class="eyebrow">2016 — 2019</span><b>B.Sc. Computer Science</b><span>Mansoura University, Egypt · Grade: Very Good</span></div>
+      <div class="edu-c rv"><span class="eyebrow">NOV 2021</span><b>Problem Solving Certification</b><span>HackerRank</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-sec" class="contact-wrap" style="padding:96px 0">
+  <div class="wrap contact-wrap">
+    <div id="contact" class="contact dark">
+      <div class="glow" style="background:radial-gradient(40% 60% at 15% 100%,rgba(121,40,202,.45),transparent 70%),radial-gradient(40% 60% at 85% 0%,rgba(0,124,240,.4),transparent 70%)"></div>
+      <h2>Have a Vue or Nuxt project? Let's build it.</h2>
+      <p class="lead" style="margin:0">Freelance, contract or full-time — I usually reply within a day.</p>
+      <a class="mail" href="mailto:redaawad622@gmail.com">redaawad622@gmail.com</a>
+      <div class="ctas">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/reda-awad-784508114/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/redaawad622" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~018fb0723de8c04127" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot-in"><span>© 2026 Reda Awad · Cairo, Egypt</span><span class="mono" style="font-size:12px">Built with Vue in mind.</span></div></footer>
+
+<div class="dock"><a class="btn btn-dark" href="mailto:redaawad622@gmail.com">Hire me</a><a class="btn" style="background:var(--soft2)" href="/cv/">CV</a></div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){io.observe(e)});
+  var pills=document.querySelectorAll('.pills a'),ids=['work','stack','ai','experience','education','contact'];
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;pills.forEach(function(p){p.classList.toggle('on',p.getAttribute('href')==='#'+id)});var a=document.querySelector('.pills a.on');if(a&&a.scrollIntoView)a.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'});}})},{rootMargin:'-45% 0px -50% 0px'});
+  ids.forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+})();
+</script>
+</body>
+</html>
